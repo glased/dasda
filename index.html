@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Sitio Web ✨</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0a12; --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12); --text: #e8e8f0;
+    --muted: #9a9ab0; --accent: #7c5cff; --accent2: #00d4ff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124,92,255,0.25), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(0,212,255,0.18), transparent 50%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+  .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.5px; }
+  .logo span { background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 28px;
+    font-size: .95rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  .hero { text-align: center; padding: 90px 0 70px; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1;
+    letter-spacing: -1.5px; margin-bottom: 22px; }
+  .hero h1 em { font-style: normal;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent));
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: shine 4s linear infinite; }
+  @keyframes shine { to { background-position: 200% center; } }
+  .hero p { color: var(--muted); font-size: 1.15rem; max-width: 560px;
+    margin: 0 auto 36px; line-height: 1.6; }
+  .btn { display: inline-block; padding: 15px 34px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), #5b3dff);
+    color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none;
+    border: none; cursor: pointer; box-shadow: 0 8px 30px rgba(124,92,255,0.4);
+    transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,92,255,0.55); }
+  .btn:active { transform: translateY(0); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; padding: 30px 0 80px; }
+  .card { background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px; backdrop-filter: blur(12px);
+    transition: transform .25s, border-color .25s, background .25s; }
+  .card:hover { transform: translateY(-6px); border-color: rgba(124,92,255,0.5);
+    background: rgba(255,255,255,0.09); }
+  .card .ico { font-size: 2rem; margin-bottom: 14px; display: block; }
+  .card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+  .card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+  .demo { text-align: center; padding: 20px 0 90px; }
+  .demo h2 { margin-bottom: 22px; font-size: 1.6rem; letter-spacing: -.5px; }
+  #counter { font-size: 4rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 20px; }
+  #counter.pop { animation: pop .3s ease; }
+  @keyframes pop { 50% { transform: scale(1.25); } }
+
+  footer { text-align: center; padding: 40px 0; color: var(--muted);
+    font-size: .85rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Mi<span>Sitio</span></div>
+      <nav>
+        <a href="#features">Características</a>
+        <a href="#demo">Demo</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Hola, soy un <em>sitio web</em><br>hecho a medida</h1>
+      <p>Un único archivo HTML. Sin dependencias, sin servidor, sin instalar nada.
+         Se abre en cualquier navegador y funciona al instante.</p>
+      <a href="#demo" class="btn">Probar la demo</a>
+    </section>
+
+    <section class="cards" id="features">
+      <div class="card">
+        <span class="ico">⚡</span>
+        <h3>Rápido</h3>
+        <p>Todo el código vive en un solo archivo. Carga instantánea, sin
+           peticiones externas ni frameworks pesados.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📱</span>
+        <h3>Responsive</h3>
+        <p>Se adapta a móvil, tablet y escritorio usando CSS moderno con
+           variables y grid flexible.</p>
+      </div>
+      <div class="card">
+        <span class="ico">✨</span>
+        <h3>Elegante</h3>
+        <p>Animaciones suaves, gradientes y efecto glassmorphism. Un diseño
+           cuidado sin librerías externas.</p>
+      </div>
+    </section>
+
+    <section class="demo" id="demo">
+      <h2>Interactivo</h2>
+      <div id="counter">0</div>
+      <button class="btn" id="btn">¡Haz clic!</button>
+    </section>
+  </div>
+
+  <footer>Hecho con ❤️ y solo HTML + CSS + JavaScript · Un solo archivo</footer>
+
+  <script>
+    let n = 0;
+    const c = document.getElementById('counter');
+    document.getElementById('btn').addEventListener('click', () => {
+      n++; c.textContent = n;
+      c.classList.remove('pop'); void c.offsetWidth;
+      c.classList.add('pop');
+    });
+  </script>
+</body>
+</html>
